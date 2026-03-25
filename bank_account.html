@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standard Chartered Bank - Account Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #A9B4D4 0%, #829BD4 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .greeting {
+            color: #1a1a3e;
+            font-size: 32px;
+            font-weight: 300;
+            margin-top: 20px;
+            line-height: 1.2;
+        }
+
+        .greeting strong {
+            font-weight: 700;
+        }
+
+        .account-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            margin-bottom: 16px;
+        }
+
+        .account-title {
+            color: #1a1a3e;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .account-balance {
+            color: #1a1a3e;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .account-label {
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .redraw-button {
+            background: linear-gradient(135deg, #829BD4 0%, #6B7CAE 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .redraw-button:hover {
+            background: linear-gradient(135deg, #6B7CAE 0%, #5A6B9D 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(107, 124, 174, 0.3);
+        }
+
+        .redraw-button:active {
+            transform: translateY(0);
+        }
+
+        .open-account {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            margin-bottom: 16px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #1a1a3e;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .explore-link {
+            color: #7B68EE;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .account-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+        }
+
+        .option-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .checking-icon {
+            background: #FFE1B6;
+            color: #B8860B;
+        }
+
+        .savings-icon {
+            background: #FFD9A3;
+            color: #FF8C00;
+        }
+
+        .credit-icon {
+            background: #FFB6B6;
+            color: #DC143C;
+        }
+
+        .loans-icon {
+            background: #C8E6C9;
+            color: #228B22;
+        }
+
+        .option-name {
+            color: #666;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .lifesync-icon {
+            background: #F5DEB3;
+            color: #CD853F;
+        }
+
+        .fico-icon {
+            background: #D3D3D3;
+            color: #696969;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-title {
+            color: #1a1a3e;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #999;
+            text-decoration: none;
+            font-size: 11px;
+            flex: 1;
+        }
+
+        .nav-item:hover {
+            color: #7B68EE;
+        }
+
+        .nav-item.active {
+            color: #7B68EE;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .main-content {
+            padding-bottom: 100px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            color: #1a1a3e;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .modal-message {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .modal-required {
+            background: #FFF0E6;
+            border-left: 4px solid #FF8C00;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .modal-required strong {
+            color: #FF8C00;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #829BD4 0%, #6B7CAE 100%);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            background: linear-gradient(135deg, #6B7CAE 0%, #5A6B9D 100%);
+            transform: translateY(-2px);
+        }
+
+        .modal-btn-secondary {
+            background: #f0f0f0;
+            color: #1a1a3e;
+        }
+
+        .modal-btn-secondary:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <!-- Accounts Section -->
+        <div id="accounts-section" class="section-content">
+            <div class="container">
+                <!-- Greeting -->
+                <div class="greeting">
+                    Good afternoon,<br>
+                    <strong>James</strong>
+                </div>
+
+                <!-- Main Account Card -->
+                <div class="account-card">
+                    <div class="account-title">STANDARD CHARTERED BANK DEPOSIT</div>
+                    <div class="account-balance">$1,000,000.00</div>
+                    <div class="account-label">Available balance</div>
+                    <button class="redraw-button" onclick="showRedrawPrompt()">Redraw from Account</button>
+                </div>
+
+                <!-- Open an Account Section -->
+                <div class="open-account">
+                    <div class="section-header">
+                        <div class="section-title">Open an account</div>
+                        <a href="#" class="explore-link">Explore all ➤</a>
+                    </div>
+                    <div class="account-options">
+                        <div class="option">
+                            <div class="option-icon checking-icon">🏦</div>
+                            <div class="option-name">Checking</div>
+                        </div>
+                        <div class="option">
+                            <div class="option-icon savings-icon">💰</div>
+                            <div class="option-name">Savings & CDs</div>
+                        </div>
+                        <div class="option">
+                            <div class="option-icon credit-icon">💳</div>
+                            <div class="option-name">Credit cards</div>
+                        </div>
+                        <div class="option">
+                            <div class="option-icon loans-icon">🏠</div>
+                            <div class="option-name">Loans</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LifeSync Feature -->
+                <div class="feature-card">
+                    <div class="feature-icon lifesync-icon">🔄</div>
+                    <div class="feature-content">
+                        <div class="feature-title">MoneySync®</div>
+                        <div class="feature-desc">Set and track your money goals</div>
+                    </div>
+                </div>
+
+                <!-- FICO Score -->
+                <div class="feature-card">
+                    <div class="feature-icon fico-icon">📈</div>
+                    <div class="feature-content">
+                        <div class="feature-title">Your Credit Score went up</div>
+                        <div class="feature-desc">Updated 03/24/2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deposit Section -->
+        <div id="deposit-section" class="section-content" style="display: none;">
+            <div class="container">
+                <div class="greeting">
+                    Deposit Funds
+                </div>
+
+                <div class="account-card">
+                    <div class="account-title">MAKE A DEPOSIT</div>
+                    <div style="margin-top: 20px;">
+                        <label style="display: block; color: #1a1a3e; font-weight: 600; margin-bottom: 8px;">Deposit Amount</label>
+                        <input type="number" id="depositAmount" placeholder="Enter amount" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 16px;">
+                        
+                        <label style="display: block; color: #1a1a3e; font-weight: 600; margin-bottom: 8px;">Account Type</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 20px;">
+                            <option>Standard Chartered Deposit</option>
+                            <option>Checking Account</option>
+                            <option>Savings Account</option>
+                        </select>
+                        
+                        <button class="redraw-button" onclick="submitDeposit()">Confirm Deposit</button>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon lifesync-icon">💡</div>
+                    <div class="feature-content">
+                        <div class="feature-title">Deposit Tips</div>
+                        <div class="feature-desc">Deposits are processed within 1-2 business days</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pay & Transfer Section -->
+        <div id="transfer-section" class="section-content" style="display: none;">
+            <div class="container">
+                <div class="greeting">
+                    Pay & Transfer
+                </div>
+
+                <div class="account-card">
+                    <div class="account-title">TRANSFER FUNDS</div>
+                    <div style="margin-top: 20px;">
+                        <label style="display: block; color: #1a1a3e; font-weight: 600; margin-bottom: 8px;">From Account</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 16px;">
+                            <option>Standard Chartered Deposit - $1,000,000.00</option>
+                        </select>
+                        
+                        <label style="display: block; color: #1a1a3e; font-weight: 600; margin-bottom: 8px;">To Account</label>
+                        <input type="text" placeholder="Recipient account number" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 16px;">
+                        
+                        <label style="display: block; color: #1a1a3e; font-weight: 600; margin-bottom: 8px;">Amount</label>
+                        <input type="number" placeholder="Enter amount" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 20px;">
+                        
+                        <button class="redraw-button" onclick="submitTransfer()">Send Transfer</button>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon fico-icon">🔒</div>
+                    <div class="feature-content">
+                        <div class="feature-title">Secure Transfers</div>
+                        <div class="feature-desc">All transfers are encrypted and protected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Section -->
+        <div id="explore-section" class="section-content" style="display: none;">
+            <div class="container">
+                <div class="greeting">
+                    Explore Products
+                </div>
+
+                <div class="open-account">
+                    <div class="section-header">
+                        <div class="section-title">All Products</div>
+                    </div>
+                    <div class="account-options">
+                        <div class="option" onclick="selectProduct('Checking')">
+                            <div class="option-icon checking-icon">🏦</div>
+                            <div class="option-name">Checking</div>
+                        </div>
+                        <div class="option" onclick="selectProduct('Savings & CDs')">
+                            <div class="option-icon savings-icon">💰</div>
+                            <div class="option-name">Savings & CDs</div>
+                        </div>
+                        <div class="option" onclick="selectProduct('Credit cards')">
+                            <div class="option-icon credit-icon">💳</div>
+                            <div class="option-name">Credit cards</div>
+                        </div>
+                        <div class="option" onclick="selectProduct('Loans')">
+                            <div class="option-icon loans-icon">🏠</div>
+                            <div class="option-name">Loans</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon lifesync-icon">🌟</div>
+                    <div class="feature-content">
+                        <div class="feature-title">Premium Banking</div>
+                        <div class="feature-desc">Unlock exclusive benefits with Standard Chartered</div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon fico-icon">📱</div>
+                    <div class="feature-content">
+                        <div class="feature-title">Mobile Banking</div>
+                        <div class="feature-desc">Manage your accounts on the go</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <div id="menu-section" class="section-content" style="display: none;">
+            <div class="container">
+                <div class="greeting">
+                    Menu
+                </div>
+
+                <div class="account-card">
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: #1a1a3e; font-weight: 600; transition: all 0.2s;" onclick="menuAction('Settings')">⚙️ Settings</div>
+                        <div style="padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: #1a1a3e; font-weight: 600; transition: all 0.2s;" onclick="menuAction('Profile')">👤 My Profile</div>
+                        <div style="padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: #1a1a3e; font-weight: 600; transition: all 0.2s;" onclick="menuAction('Security')">🔐 Security</div>
+                        <div style="padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: #1a1a3e; font-weight: 600; transition: all 0.2s;" onclick="menuAction('Support')">📞 Customer Support</div>
+                        <div style="padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: #1a1a3e; font-weight: 600; transition: all 0.2s;" onclick="menuAction('Documents')">📄 Documents</div>
+                        <div style="padding: 12px; cursor: pointer; color: #FF6B6B; font-weight: 600; transition: all 0.2s;" onclick="menuAction('Logout')">🚪 Logout</div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon lifesync-icon">ℹ️</div>
+                    <div class="feature-content">
+                        <div class="feature-title">Standard Chartered Bank</div>
+                        <div class="feature-desc">Version 1.0 | Last updated 03/24/2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Redraw Prompt Modal -->
+    <div id="redrawModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-title">⚠️ Redraw Notification</div>
+            <div class="modal-message">
+                Before you can proceed with a redraw, please make a payment.
+            </div>
+            <div class="modal-required">
+                <strong>Required Payment: $90,000.00</strong><br>
+                This payment must be made before redraw can proceed.
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="closeRedrawPrompt()">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="processPayment()">Make Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showSection('accounts-section', this)">
+            <div class="nav-icon">🏠</div>
+            <div>Accounts</div>
+        </div>
+        <div class="nav-item" onclick="showSection('deposit-section', this)">
+            <div class="nav-icon">💳</div>
+            <div>Deposit</div>
+        </div>
+        <div class="nav-item" onclick="showSection('transfer-section', this)">
+            <div class="nav-icon">📤</div>
+            <div>Pay & Transfer</div>
+        </div>
+        <div class="nav-item" onclick="showSection('explore-section', this)">
+            <div class="nav-icon">🔍</div>
+            <div>Explore</div>
+        </div>
+        <div class="nav-item" onclick="showSection('menu-section', this)">
+            <div class="nav-icon">☰</div>
+            <div>Menu</div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation function
+        function showSection(sectionId, navElement) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+
+            // Add active class to clicked nav item
+            if (navElement) {
+                navElement.classList.add('active');
+            }
+        }
+
+        function showRedrawPrompt() {
+            document.getElementById('redrawModal').classList.add('show');
+        }
+
+        function closeRedrawPrompt() {
+            document.getElementById('redrawModal').classList.remove('show');
+        }
+
+        function processPayment() {
+            alert('Payment of $90,000.00 processed successfully!\n\nYour redraw has been approved.');
+            closeRedrawPrompt();
+        }
+
+        function submitDeposit() {
+            const amount = document.getElementById('depositAmount').value;
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            alert('Deposit of $' + amount + ' submitted successfully!\n\nThe funds will be available within 1-2 business days.');
+            document.getElementById('depositAmount').value = '';
+        }
+
+        function submitTransfer() {
+            alert('Transfer submitted successfully!\n\nYou will receive a confirmation email shortly.');
+        }
+
+        function selectProduct(product) {
+            alert('You selected: ' + product + '\n\nMore details about this product coming soon!');
+        }
+
+        function menuAction(action) {
+            switch(action) {
+                case 'Settings':
+                    alert('Opening Settings...');
+                    break;
+                case 'Profile':
+                    alert('Opening My Profile...');
+                    break;
+                case 'Security':
+                    alert('Opening Security Settings...');
+                    break;
+                case 'Support':
+                    alert('Contact Customer Support\n\nPhone: 1-800-SCB-BANK\nEmail: support@standardchartered.com');
+                    break;
+                case 'Documents':
+                    alert('Opening Documents...');
+                    break;
+                case 'Logout':
+                    alert('You have been logged out successfully.');
+                    break;
+            }
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('redrawModal');
+            if (event.target == modal) {
+                closeRedrawPrompt();
+            }
+        }
+    </script>
+</body>
+</html>
